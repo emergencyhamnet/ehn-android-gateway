@@ -1,0 +1,216 @@
+syntax = "proto3";
+
+package ehn.meshtastic.receive;
+
+option java_package = "org.emergencyham.androidgateway.gateways.meshtastic.proto";
+option java_outer_classname = "MeshtasticReceive";
+
+// Limited wire subset, using Meshtastic protobuf v2.7.26 field numbers/types.
+// Uninterpreted configuration/control payloads must never be dumped to logs.
+message FromRadio {
+  uint32 id = 1;
+  oneof payload_variant {
+    MeshPacket packet = 2;
+    MyNodeInfo my_info = 3;
+    NodeInfo node_info = 4;
+    bytes config = 5;
+    bytes log_record = 6;
+    uint32 config_complete_id = 7;
+    bool rebooted = 8;
+    bytes module_config = 9;
+    Channel channel = 10;
+    bytes queue_status = 11;
+    bytes xmodem_packet = 12;
+    DeviceMetadata metadata = 13;
+    bytes mqtt_client_proxy_message = 14;
+    bytes file_info = 15;
+    bytes client_notification = 16;
+    bytes device_ui_config = 17;
+  }
+}
+
+// Text packets are exposed only through validated operator text-send paths.
+message ToRadio {
+  oneof payload_variant {
+    MeshPacket packet = 1;
+    uint32 want_config_id = 3;
+    bool disconnect = 4;
+    Heartbeat heartbeat = 7;
+  }
+}
+
+message Heartbeat {
+  uint32 nonce = 1;
+}
+
+message MyNodeInfo {
+  uint32 my_node_num = 1;
+  uint32 reboot_count = 8;
+}
+
+message NodeInfo {
+  uint32 num = 1;
+  User user = 2;
+  float snr = 4;
+  fixed32 last_heard = 5;
+  uint32 channel = 7;
+}
+
+message User {
+  string id = 1;
+  string long_name = 2;
+  string short_name = 3;
+  uint32 hw_model = 5;
+}
+
+message DeviceMetadata {
+  string firmware_version = 1;
+  uint32 hw_model = 9;
+}
+
+message Config {
+  oneof payload_variant {
+    DeviceConfig device = 1;
+    PositionConfig position = 2;
+    LoRaConfig lora = 6;
+  }
+}
+
+message DeviceConfig {
+  uint32 role = 1;
+}
+
+message PositionConfig {
+  uint32 position_broadcast_secs = 1;
+  bool position_broadcast_smart_enabled = 2;
+  bool fixed_position = 3;
+  uint32 broadcast_smart_minimum_interval_secs = 11;
+}
+
+message Position {
+  optional sfixed32 latitude_i = 1;
+  optional sfixed32 longitude_i = 2;
+  fixed32 time = 4;
+  uint32 location_source = 5;
+  fixed32 timestamp = 7;
+  uint32 precision_bits = 23;
+}
+
+message LoRaConfig {
+  bool use_preset = 1;
+  uint32 modem_preset = 2;
+  uint32 bandwidth = 3;
+  uint32 spread_factor = 4;
+  uint32 coding_rate = 5;
+  float frequency_offset = 6;
+  uint32 region = 7;
+  uint32 channel_num = 11;
+  float override_frequency = 14;
+}
+
+message StoredMeshtasticProfile {
+  uint32 version = 1;
+  string long_name = 2;
+  string short_name = 3;
+  LoRaConfig lora = 4;
+  string primary_channel_name = 5;
+  uint32 group_channel_index = 6;
+  string group_channel_name = 7;
+  bytes group_channel_key = 8;
+}
+
+message StoredPositionChannel {
+  uint32 index = 1;
+  uint32 precision = 2;
+  bytes identity_hash = 3;
+}
+
+message StoredPositionControl {
+  uint32 version = 1;
+  fixed32 node_number = 2;
+  uint32 reboot_count = 3;
+  bool pending = 4;
+  bool target_enabled = 5;
+  uint32 target_interval = 6;
+  bool target_smart = 7;
+  repeated StoredPositionChannel saved_channels = 8;
+  repeated StoredPositionChannel expected_channels = 9;
+  IntendedPositionSettings intended = 10;
+}
+
+message IntendedPositionSettings {
+  bool enabled = 1;
+  uint32 channel = 2;
+  uint32 precision = 3;
+  uint32 interval = 4;
+  bool smart = 5;
+  uint32 smart_interval = 6;
+}
+
+message AdminMessage {
+  bytes session_passkey = 101;
+  oneof payload_variant {
+    uint32 get_channel_request = 1;
+    Channel get_channel_response = 2;
+    bool get_owner_request = 3;
+    User get_owner_response = 4;
+    uint32 get_config_request = 5;
+    Config get_config_response = 6;
+    User set_owner = 32;
+    Channel set_channel = 33;
+    Config set_config = 34;
+    bool begin_edit_settings = 64;
+    bool commit_edit_settings = 65;
+  }
+}
+
+message Channel {
+  int32 index = 1;
+  ChannelSettings settings = 2;
+  uint32 role = 3;
+}
+
+message ChannelSettings {
+  bytes psk = 2;
+  string name = 3;
+  bool uplink_enabled = 5;
+  bool downlink_enabled = 6;
+  ModuleSettings module_settings = 7;
+}
+
+message ModuleSettings {
+  uint32 position_precision = 1;
+  bool is_muted = 2;
+}
+
+message MeshPacket {
+  fixed32 from = 1;
+  fixed32 to = 2;
+  uint32 channel = 3;
+  oneof payload_variant {
+    Data decoded = 4;
+    bytes encrypted = 5;
+  }
+  fixed32 id = 6;
+  fixed32 rx_time = 7;
+  float rx_snr = 8;
+  uint32 hop_limit = 9;
+  bool want_ack = 10;
+  int32 rx_rssi = 12;
+  uint32 delayed = 13;
+  bool via_mqtt = 14;
+  uint32 hop_start = 15;
+  bool pki_encrypted = 17;
+  uint32 transport_mechanism = 21;
+}
+
+message Routing {
+  uint32 error_reason = 3;
+}
+
+message Data {
+  uint32 portnum = 1;
+  bytes payload = 2;
+  bool want_response = 3;
+  fixed32 request_id = 6;
+}
