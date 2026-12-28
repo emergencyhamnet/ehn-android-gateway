@@ -4,6 +4,8 @@ Standalone Android application for local EHN messaging through SMS/RCS and one
 active radio gateway: APRS, Meshtastic, or experimental MeshCore. The phone does not depend on a Python
 Basestation, an authority directory, or another gateway process.
 
+**New here?** Follow the [quick start guide](QUICK_START.md) to download and install the app.
+
 This source snapshot accompanies the first three-gateway alpha test build. It is
 not a production release. See the [version 5 user manual](docs/EHN_Android_Gateway_Alpha_Documentation_v5/USER_GUIDE.md)
 for setup, operation, and safety limitations.
