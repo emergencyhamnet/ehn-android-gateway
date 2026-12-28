@@ -107,3 +107,8 @@ With an Android SDK and Java 17 available, run from the project directory on Win
 ```
 
 The build output is `app\build\outputs\apk\debug\app-debug.apk`.
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party components, including the
+Gradle wrapper and library dependencies, remain under their own licenses.
