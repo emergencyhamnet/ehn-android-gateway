@@ -124,6 +124,45 @@ the steps for your radio. Tap **OK** whenever Android asks for USB access.
 To relay between networks, add one radio contact and one SMS contact. Either person can
 then message your gateway starting with the other's name, for example `@mary On my way`.
 
+You do not have to type in everyone's address yourself. People can ask to join instead,
+as described next.
+
+## 6. Joining your local EHN community
+
+New participants can request registration simply by sending the word `register` directly
+to the gateway using their existing radio or cellphone.
+
+EHN automatically creates a provisional contact entry with the relevant network identity.
+The gateway operator can then review the request, assign a username and approve messaging
+permissions.
+
+This avoids the need to manually enter telephone numbers, mesh node identifiers or lengthy
+MeshCore public keys, making it considerably easier to establish and expand a local
+messaging community.
+
+**If you want to join**, send only the word `register`:
+
+| Using | Send it to |
+|---|---|
+| Cellphone | The gateway phone's number, as a text message |
+| APRS | The gateway's callsign and SSID, as an APRS message |
+| Meshtastic or MeshCore | The gateway's node, as a **direct** message. Requests sent to a channel are ignored. |
+
+**If you run the gateway:**
+
+1. Open **Contacts** and tap the new entry. Its name starts with **Pending:** and it is
+   marked **pending review**.
+2. Check with the person that the request really came from them.
+3. Replace the temporary contact name and EHN identity with their own, such as `mary`.
+4. Choose **Individual**, **Group** or **Both**. If they used an RCS chat and the number is
+   missing, enter it.
+5. Tap **Approve**. Until you do, they cannot send messages through the gateway.
+6. Tell them they are approved and what their username is. The app does not do this for you.
+
+Radio requests appear only while that radio network is the active gateway. A MeshCore
+request may take a little longer to appear, because the gateway's node must first have the
+sender in its own contact list.
+
 ## Installation problems
 
 | What you see | What to do |
