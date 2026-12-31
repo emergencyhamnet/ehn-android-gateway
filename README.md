@@ -90,15 +90,14 @@ These results do not qualify every device or establish fix freshness.
 
 - [USER_GUIDE.md](USER_GUIDE.md): operation, baseline test checklist, and limitations.
 - [ARCHITECTURE.md](ARCHITECTURE.md): ownership, verification, and persistence rules.
-- [CHECKPOINT.md](CHECKPOINT.md): exact baseline state and historical development notes.
+- [CHECKPOINT.md](CHECKPOINT.md): current project status and historical development notes.
 - [POSITION_DEVELOPMENT_PROPOSAL.md](POSITION_DEVELOPMENT_PROPOSAL.md): position
   capabilities, staged rules and outstanding work.
 - [MAP_DEVELOPMENT_PROPOSAL.md](MAP_DEVELOPMENT_PROPOSAL.md): future offline maps.
 - [UI_STYLE.md](UI_STYLE.md): UI conventions.
 
-The [original proposal](android-single-gateway-proposal.md) and
-[CHECKPOINT.md](CHECKPOINT.md) contain historical development notes, not the
-release's current status.
+The [original proposal](android-single-gateway-proposal.md) and the older sections of
+[CHECKPOINT.md](CHECKPOINT.md) are historical, not current status.
 
 ## Build and unit tests
 

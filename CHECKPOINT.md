@@ -1,10 +1,87 @@
 # Android Gateway Development Checkpoint
 
-This file is retained as historical development documentation. References below
-to old branches, tags, APKs and uncommitted changes describe earlier local states,
-not the contents or status of this alpha source snapshot.
+Read **Resume here** first. Everything after it is chronological history: branches,
+commits, tags, APKs and "uncommitted" notes there describe earlier local states.
 
-## Resume here: 2026-12-24
+## Resume here: 2026-12-30
+
+**Status: first public alpha released; paused while waiting for user feedback.**
+No development is in progress and nothing is uncommitted.
+
+### What is published
+
+- Repository: <https://github.com/emergencyhamnet/ehn-android-gateway> (public, MIT).
+  Branch `master` is the only branch, and local `master` tracks it.
+- Prerelease: [`v0.1.0-alpha1`](https://github.com/emergencyhamnet/ehn-android-gateway/releases/tag/v0.1.0-alpha1),
+  published 2026-12-28, tag at `a634801`. App `versionCode` 1, `versionName` 0.1.0-alpha1.
+
+  | Asset | SHA-256 |
+  |---|---|
+  | `EHN-Android-Gateway-0.1.0-alpha1-debug.apk` | `2baa2bf487b2d92925dedb0da72773f21c9596b1e7b0c0ca1b2d4ef30e9e42e9` |
+  | `EHN-Android-Gateway-0.1.0-alpha1-source.zip` | `46a86adcd395699cae1a9066d140125f082cd68b8476ed5a26bd157d7dfed692` |
+
+- Later commits changed documentation only: `QUICK_START.md`, including registration,
+  and this checkpoint. App code is unchanged since the release. The source zip predates
+  the quick start guide.
+- [QUICK_START.md](QUICK_START.md) is the guide for new users. The version 5 manual under
+  `docs/` is the full guide.
+
+### Verified and not verified
+
+- Verified: all 261 unit tests and a clean debug build; APK signature; public downloads
+  match the published checksums.
+- Not recorded as verified:
+  - Installing and running the released APK on a phone. It was built separately from the
+    build installed on 2026-12-22.
+  - Following the quick start guide on a phone that has never had the app. The Android
+    "Restricted setting", Play Protect and Samsung Auto Blocker steps are general Android
+    guidance and have not been checked on a device.
+  - The hardware and RF items in the README qualification boundary.
+
+### Waiting for
+
+User feedback through [GitHub Issues](https://github.com/emergencyhamnet/ehn-android-gateway/issues)
+or directly to the operator. On 2026-12-30 there were no issues or pull requests.
+
+### When resuming
+
+1. Run `git pull` and `git status`, then `gh issue list --state all`.
+2. Ask the operator for feedback received outside GitHub, and whether the released APK and
+   quick start guide have been tried on a phone.
+3. Sort feedback into install or guide problems, bugs and feature requests, and agree on
+   priorities before changing code.
+4. Ask before publishing a release, installing on a phone, connecting hardware or making
+   live RF, SMS or GPS tests.
+
+### For the next release
+
+- Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
+- Sign with the **same key** or users cannot update without losing their data. This release
+  uses the debug key, normally `%USERPROFILE%\.android\debug.keystore` on the operator's
+  computer. Certificate SHA-256:
+  `509b0beead589cd6621f41d55b259da5f0f706be9f447958f1bff9eb8ad24e0b`.
+  Confirm that the key is backed up. Never commit it.
+- Create a new tag and release rather than replacing `v0.1.0-alpha1`, and include the quick
+  start guide in the source zip.
+- Build and test with `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`.
+
+### Ideas not started
+
+- Automatic reply when a registration is approved. On APRS it must respect the transmit
+  setting. Today the operator has to tell the person.
+- A dedicated release signing key. Moving to one needs a migration plan, because existing
+  installations cannot simply update to it.
+
+### Local-only files
+
+- `dist/` (old APKs) and `alpha-release/` (copies of the release files) are ignored through
+  `.git/info/exclude`, so they are not on GitHub.
+- A private backup of the pre-release history is kept outside the repository. Do not publish
+  or push it.
+
+## Superseded status: 2026-12-24
+
+Replaced by the section above and kept as history.
 
 This is the **Android Gateway** project at `D:\Projects\ehn-android-gateway`,
 not the separate Basestation project. The operator is pausing this project to
